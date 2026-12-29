@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Cards - Data Attributes</title>
+</head>
+
+<body>
+
+    <h1>Featured Products</h1>
+
+    <main>
+        <article>
+            <h2>Mechanical Keyboard</h2>
+            <p>Price: &#8377;2,499</p>
+            <button type="button" class="add-to-cart" data-id="101" data-name="Mechanical Keyboard" data-price="2499">
+                Add to cart
+            </button>
+        </article>
+
+        <article>
+            <h2>Wireless Mouse</h2>
+            <p>Price: &#8377;899</p>
+            <button type="button" class="add-to-cart" data-id="102" data-name="Wireless Mouse" data-price="899">
+                Add to cart
+            </button>
+        </article>
+
+        <article>
+            <h2>USB-C Hub</h2>
+            <p>Price: &#8377;1,299</p>
+            <button type="button" class="add-to-cart" data-id="103" data-name="USB-C Hub" data-price="1299">
+                Add to cart
+            </button>
+        </article>
+
+        <article>
+            <h2>Laptop Stand</h2>
+            <p>Price: &#8377;749</p>
+            <button type="button" class="add-to-cart" data-id="104" data-name="Laptop Stand" data-price="749">
+                Add to cart
+            </button>
+        </article>
+    </main>
+
+    <script>
+        document.querySelectorAll(".add-to-cart").forEach((button) => {
+            button.addEventListener("click", () => console.log(button.dataset));
+        });
+    </script>
+
+</body>
+
+</html>

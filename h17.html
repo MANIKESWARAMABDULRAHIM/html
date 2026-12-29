@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Blog Layout</title>
+</head>
+
+<body>
+
+    <!--
+        Why each semantic element was chosen (replacing div soup):
+        - <header>: Introductory masthead holding the site brand and primary navigation.
+        - <nav>: Explicitly marks the main site navigation links for assistive technologies.
+        - <main>: Wraps the unique primary content of the document (allows skip-to-content).
+        - <article>: Represents each self-contained blog post that can be syndicated independently.
+        - <time datetime="...">: Gives machines and search engines an unambiguous ISO date.
+        - <aside>: Holds tangentially related content ("Related links") separate from the main flow.
+        - <footer>: Holds closing copyright and site-level footer metadata.
+        - <h1> / <h2>: Establishes a clear document outline instead of generic <div class="title">.
+    -->
+
+    <header>
+        <h1>Blog</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#post-1">Home</a></li>
+                <li><a href="#post-2">Articles</a></li>
+                <li><a href="#related">Related</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article id="post-1">
+            <header>
+                <h2>Post 1</h2>
+                <p>Published on <time datetime="2026-12-21">21 Dec</time></p>
+            </header>
+            <p>Semantic HTML gives meaning to web content, making pages easier for browsers, search engines, and screen readers to understand.</p>
+        </article>
+
+        <article id="post-2">
+            <header>
+                <h2>Post 2</h2>
+                <p>Published on <time datetime="2026-12-22">22 Dec</time></p>
+            </header>
+            <p>Replacing generic div containers with landmarks like header, nav, main, article, aside, and footer improves accessibility out of the box.</p>
+        </article>
+    </main>
+
+    <aside id="related">
+        <h2>Related links</h2>
+        <ul>
+            <li><a href="portfolio.html">Portfolio Skeleton</a></li>
+            <li><a href="h19.html">FAQ &amp; Dialog without JS</a></li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026</p>
+    </footer>
+
+</body>
+
+</html>

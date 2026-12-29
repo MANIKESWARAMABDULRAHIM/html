@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Page - Video, Audio, and Embeds</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>HTML5 Media &amp; Embeds</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Video Player with Poster, Multiple Sources, and Subtitles</h2>
+            <video controls width="640" height="360" poster="assets/video-poster.jpg">
+                <source src="assets/sample-video.mp4" type="video/mp4">
+                <source src="assets/sample-video.webm" type="video/webm">
+                <track
+                    kind="subtitles"
+                    src="assets/subtitles.vtt"
+                    srclang="en"
+                    label="English"
+                    default>
+                Your browser does not support HTML5 video playback.
+            </video>
+        </section>
+
+        <section>
+            <h2>2. Audio Player</h2>
+            <audio controls>
+                <source src="assets/sample-audio.wav" type="audio/wav">
+                Your browser does not support the HTML5 audio element.
+            </audio>
+        </section>
+
+        <section>
+            <h2>3. Embedded YouTube Video</h2>
+            <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/qPu6g6-poJU"
+                title="HTML Course YouTube Video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </section>
+
+        <section>
+            <h2>4. Embedded Google Map (Hyderabad)</h2>
+            <iframe
+                width="560"
+                height="315"
+                src="https://www.google.com/maps?q=Hyderabad&output=embed"
+                title="Map of Hyderabad, India"
+                loading="lazy">
+            </iframe>
+        </section>
+    </main>
+
+</body>
+
+</html>

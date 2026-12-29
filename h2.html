@@ -1,0 +1,47 @@
+<!--☐ Task H2. Spot the mistakes 🟢
+Covers: 1.3 · Goal: understand tags, elements, attributes and nesting.
+Fix every error in this code, then write a comment next to each fix explaining it:
+<P>Welcome to <strong>my site</P></strong>
+<img src=cat.jpg>
+<a href="https://google.com" target=_blank>Google
+<br></br>
+<div id="box" id="main">Hello</div>
+<input type="text" value="Name"></input>
+Done when: you found at least 7 problems (case, nesting, quotes, missing alt , unclosed a ,
+wrong void elements, duplicate id , missing rel ).-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot the Mistakes</title>
+</head>
+
+<body>
+
+    <!-- Fix 1 (tag case) & Fix 2 (proper nesting): changed uppercase <P> to lowercase <p> and closed </strong> before </p> -->
+    <p>Welcome to <strong>my site</strong></p>
+
+    <!-- Fix 3 (quoted attribute value) & Fix 4 (accessibility alt attribute): quoted src and added descriptive alt text -->
+    <img src="hero-800.jpg" alt="A cat" width="276" height="152">
+
+    <!-- Fix 5 (quoted target), Fix 6 (security rel="noopener noreferrer"), & Fix 7 (closed </a>): added quotes, rel, and closing </a> tag -->
+    <a href="https://google.com" target="_blank" rel="noopener noreferrer">
+        Google
+    </a>
+
+    <!-- Fix 8 (void element): removed invalid </br> closing tag because <br> is a void element -->
+    <br>
+
+    <!-- Fix 9 (duplicate id): removed the second id="main" because id values must be unique on a page -->
+    <div id="box">Hello</div>
+
+    <!-- Fix 10 (void element) & accessibility: removed invalid </input> closing tag and paired with a label and name -->
+    <label for="user-name">Name:</label>
+    <input type="text" id="user-name" name="user_name" value="Name">
+
+</body>
+
+</html>

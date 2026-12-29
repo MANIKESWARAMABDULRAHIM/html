@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Complete Registration Form</title>
+</head>
+
+<body>
+
+    <h1>Job Portal Sign-Up</h1>
+
+    <!--
+        Note on GET vs POST:
+        1. With method="GET", submitting the form appends every named control as name=value in the URL query string.
+        2. Any input without a `name` attribute is NOT serialized by the browser, so it never appears in the URL or form payload.
+        3. Switched back to method="POST" (with multipart/form-data for file upload) for the final form.
+    -->
+    <form action="/register-job" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="form_version" value="v1.0">
+
+        <fieldset>
+            <legend>Personal</legend>
+
+            <div>
+                <label for="full-name">Full Name:</label>
+                <input type="text" id="full-name" name="full_name" required placeholder="Manikeswaram Abdul Rahim">
+            </div>
+
+            <div>
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required placeholder="name@example.com">
+            </div>
+
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required minlength="8" autocomplete="new-password">
+            </div>
+
+            <div>
+                <label for="phone">Mobile Number (10 digits):</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" title="Enter a 10-digit mobile number" required placeholder="9876543210">
+            </div>
+
+            <div>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+
+            <div>
+                <label for="portfolio-url">Portfolio / GitHub URL:</label>
+                <input type="url" id="portfolio-url" name="portfolio_url" placeholder="https://example.com">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Education</legend>
+
+            <div>
+                <label for="grad-year">Graduation Year:</label>
+                <input type="number" id="grad-year" name="grad_year" min="1990" max="2030" value="2026" required>
+            </div>
+
+            <div>
+                <label for="degree">Highest Qualification:</label>
+                <select id="degree" name="degree" required>
+                    <option value="">-- Select Qualification --</option>
+                    <optgroup label="Undergraduate">
+                        <option value="btech">B.Tech / B.E.</option>
+                        <option value="bsc">B.Sc. Computer Science</option>
+                        <option value="bca">BCA</option>
+                    </optgroup>
+                    <optgroup label="Postgraduate">
+                        <option value="mtech">M.Tech / M.E.</option>
+                        <option value="mca">MCA</option>
+                        <option value="msc">M.Sc.</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div>
+                <label for="primary-skill">Primary Skill:</label>
+                <input type="text" id="primary-skill" name="primary_skill" list="skills-list" placeholder="Choose or type a skill">
+                <datalist id="skills-list">
+                    <option value="HTML5"></option>
+                    <option value="CSS3"></option>
+                    <option value="JavaScript"></option>
+                    <option value="TypeScript"></option>
+                    <option value="Python"></option>
+                    <option value="SQL"></option>
+                </datalist>
+            </div>
+
+            <div>
+                <label for="resume">Upload Resume (PDF only):</label>
+                <input type="file" id="resume" name="resume" accept=".pdf">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Preferences</legend>
+
+            <div>
+                <p>Preferred Work Mode:</p>
+                <input type="radio" id="mode-remote" name="work_mode" value="remote" checked>
+                <label for="mode-remote">Remote</label>
+
+                <input type="radio" id="mode-hybrid" name="work_mode" value="hybrid">
+                <label for="mode-hybrid">Hybrid</label>
+
+                <input type="radio" id="mode-onsite" name="work_mode" value="onsite">
+                <label for="mode-onsite">On-site</label>
+            </div>
+
+            <div>
+                <p>Job Roles Interested In:</p>
+                <input type="checkbox" id="role-frontend" name="role_frontend" value="frontend">
+                <label for="role-frontend">Frontend Developer</label>
+
+                <input type="checkbox" id="role-backend" name="role_backend" value="backend">
+                <label for="role-backend">Backend Developer</label>
+
+                <input type="checkbox" id="role-fullstack" name="role_fullstack" value="fullstack">
+                <label for="role-fullstack">Full Stack Developer</label>
+            </div>
+
+            <div>
+                <label for="salary-range">Expected Salary (LPA, 3 to 30):</label>
+                <input type="range" id="salary-range" name="expected_salary" min="3" max="30" value="8">
+            </div>
+
+            <div>
+                <label for="badge-color">Profile Accent Color:</label>
+                <input type="color" id="badge-color" name="accent_color" value="#2563eb">
+            </div>
+
+            <div>
+                <label for="cover-note">Short Bio / Cover Note (max 250 chars):</label>
+                <textarea id="cover-note" name="cover_note" rows="4" cols="40" maxlength="250" placeholder="Tell recruiters about your key projects..."></textarea>
+            </div>
+        </fieldset>
+
+        <div>
+            <button type="submit">Submit Application</button>
+            <button type="reset">Reset Form</button>
+        </div>
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Hero Image (srcset &amp; picture)</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Responsive Hero Image</h1>
+        <!--
+            Testing tip in DevTools -> Network:
+            1. Check "Disable cache".
+            2. Switch to Mobile (e.g. 375px width, DPR 1) and reload -> downloads hero-400.
+            3. Switch to Desktop (e.g. 1440px width) and reload -> downloads hero-1600.
+        -->
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Resolution Switching with srcset + sizes</h2>
+            <img
+                src="assets/hero-800.jpg"
+                srcset="assets/hero-400.jpg 400w, assets/hero-800.jpg 800w, assets/hero-1600.jpg 1600w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1600px"
+                alt="Responsive hero workspace scene"
+                width="800"
+                height="441">
+        </section>
+
+        <section>
+            <h2>2. Modern Formats (AVIF / WebP) with JPG Fallback using &lt;picture&gt;</h2>
+            <picture>
+                <source
+                    type="image/avif"
+                    srcset="assets/hero-400.avif 400w, assets/hero-800.avif 800w, assets/hero-1600.avif 1600w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1600px">
+                <source
+                    type="image/webp"
+                    srcset="assets/hero-400.webp 400w, assets/hero-800.webp 800w, assets/hero-1600.webp 1600w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1600px">
+                <img
+                    src="assets/hero-800.jpg"
+                    srcset="assets/hero-400.jpg 400w, assets/hero-800.jpg 800w, assets/hero-1600.jpg 1600w"
+                    sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1600px"
+                    alt="Responsive hero workspace scene in AVIF, WebP, or JPEG"
+                    width="800"
+                    height="441">
+            </picture>
+        </section>
+
+        <section aria-labelledby="testing-guide-heading">
+            <h2 id="testing-guide-heading">Manual Testing Guide (DevTools Network Tab)</h2>
+            <ol>
+                <li>Open this page in Chrome or Edge and press <code>F12</code> (or <code>Ctrl+Shift+I</code>) to open DevTools.</li>
+                <li>Go to the <strong>Network</strong> tab, filter by <strong>Img</strong>, and check <strong>Disable cache</strong>.</li>
+                <li>Toggle Device Toolbar (<code>Ctrl+Shift+M</code>), set width to <code>375px</code> and DPR (Device Pixel Ratio) to <code>1</code>, then reload: verify <code>hero-400</code> is downloaded.</li>
+                <li>Resize to <code>1440px</code> desktop width (or exit mobile emulation) and reload: verify <code>hero-1600</code> is downloaded.</li>
+                <li>Confirm the <code>&lt;picture&gt;</code> element downloads <code>.avif</code> (or <code>.webp</code> on older browsers) instead of <code>.jpg</code>.</li>
+            </ol>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>defer vs async Script Experiment</title>
+
+    <!-- (a) Normal blocking scripts in <head> (uncomment to test mode a):
+    <script src="h22-a.js"></script>
+    <script src="h22-b.js"></script>
+    <script src="h22-c.js"></script>
+    -->
+
+    <!-- (b) Deferred scripts (active): download in parallel, execute in document order after HTML parsing -->
+    <script src="h22-a.js" defer></script>
+    <script src="h22-b.js" defer></script>
+    <script src="h22-c.js" defer></script>
+
+    <!-- (c) Async scripts (uncomment to test mode c):
+    <script src="h22-a.js" async></script>
+    <script src="h22-b.js" async></script>
+    <script src="h22-c.js" async></script>
+    -->
+
+    <!--
+        Recorded Experiment Results (tested in Chrome with staggered download speeds a=120ms, c=60ms, b=20ms):
+
+        | Mode           | Execution Order       | h1 exists? | Why                                                                                  |
+        |----------------|-----------------------|------------|--------------------------------------------------------------------------------------|
+        | (a) normal     | h22-a -> h22-b -> h22-c | false      | Parser pauses in <head> for each script; <body> and <h1> are not parsed yet.        |
+        | (b) defer      | h22-a -> h22-b -> h22-c | true       | Downloads in parallel, waits for full HTML parse, preserves document order.         |
+        | (c) async      | h22-b -> h22-c -> h22-a | race*      | Executes immediately as each file arrives (non-deterministic order; true if body     |
+        |                |                       |            | finished parsing before script arrived, false if cached/fast before <h1> parsed).   |
+    -->
+</head>
+
+<body>
+
+    <h1>defer vs async Experiment</h1>
+    <p>Open DevTools Console to see the three scripts log their names and whether <code>document.querySelector('h1')</code> exists.</p>
+
+</body>
+
+</html>

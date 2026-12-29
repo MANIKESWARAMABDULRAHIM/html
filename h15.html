@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Pattern Validation Challenge</title>
+</head>
+
+<body>
+
+    <h1>Pattern Validation Challenge</h1>
+
+    <form action="/validate" method="POST">
+        <div>
+            <label for="mobile">Indian Mobile Number:</label>
+            <input
+                type="tel"
+                id="mobile"
+                name="mobile"
+                required
+                pattern="[6-9][0-9]{9}"
+                title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9 (e.g. 9876543210)."
+                placeholder="9876543210">
+        </div>
+
+        <div>
+            <label for="pincode">PIN Code:</label>
+            <input
+                type="text"
+                id="pincode"
+                name="pincode"
+                required
+                pattern="[0-9]{6}"
+                title="Enter a valid 6-digit postal PIN code (e.g. 500001)."
+                placeholder="500001">
+        </div>
+
+        <div>
+            <label for="pan">PAN Card Number:</label>
+            <input
+                type="text"
+                id="pan"
+                name="pan"
+                required
+                pattern="[A-Z]{5}[0-9]{4}[A-Z]"
+                title="Enter a valid 10-character PAN in uppercase format: 5 letters, 4 digits, 1 letter (e.g. ABCDE1234F)."
+                placeholder="ABCDE1234F">
+        </div>
+
+        <div>
+            <label for="strong-password">Strong Password:</label>
+            <input
+                type="password"
+                id="strong-password"
+                name="password"
+                required
+                autocomplete="new-password"
+                pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+                title="Password must be at least 8 characters long and include at least one uppercase letter, one digit, and one symbol."
+                placeholder="Min 8 chars, e.g. Pass@123">
+        </div>
+
+        <div>
+            <button type="submit">Validate Inputs</button>
+        </div>
+    </form>
+
+</body>
+
+</html>

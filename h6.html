@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery with Captions</title>
+    <style>
+        .lazy-spacer {
+            margin-bottom: 4000px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Photo Gallery with Captions</h1>
+        <p>Demonstrating semantic figures, alt text, SVG/WebP formats, decorative images, and lazy loading.</p>
+    </header>
+
+    <main>
+        <figure>
+            <img src="assets/logo.svg" alt="Developer code brackets emblem logo" width="120" height="120">
+            <figcaption>1. Scalable SVG developer logo (crisp at any resolution).</figcaption>
+        </figure>
+
+        <figure>
+            <img src="assets/gallery-1.webp" alt="Portrait artwork converted to modern WebP format" width="600" height="400">
+            <figcaption>2. Modern WebP format image for smaller file sizes.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="assets/gallery-2.jpg" alt="Smiling portrait photograph in JPEG format" width="600" height="400">
+            <figcaption>3. Standard JPEG portrait photograph loaded eagerly above the fold.</figcaption>
+        </figure>
+
+        <!-- Decorative divider uses empty alt="" so screen readers skip it -->
+        <p>
+            <img src="assets/divider.svg" alt="" width="600" height="24">
+        </p>
+
+        <p class="lazy-spacer">
+            Scroll down past this spacer to trigger <code>loading="lazy"</code> for images 4 to 6 in DevTools Network (Slow 3G).
+        </p>
+
+        <figure>
+            <img src="assets/gallery-3.jpg" alt="Stage event photograph loaded lazily" width="600" height="400" loading="lazy">
+            <figcaption>4. Lazy-loaded event photograph (loads when scrolled near viewport).</figcaption>
+        </figure>
+
+        <figure>
+            <img src="assets/gallery-5.jpg" alt="Minimalist blue sunset horizon illustration" width="600" height="400" loading="lazy">
+            <figcaption>5. Lazy-loaded sunset horizon artwork.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="assets/gallery-6.jpg" alt="Minimalist green forest canopy illustration" width="600" height="400" loading="lazy">
+            <figcaption>6. Lazy-loaded forest canopy artwork.</figcaption>
+        </figure>
+    </main>
+
+</body>
+
+</html>

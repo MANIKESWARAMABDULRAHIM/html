@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress, Meter, and Output</title>
+</head>
+
+<body>
+
+    <h1>Progress, Meter, and Output Elements</h1>
+
+    <section>
+        <h2>1. File Upload Progress (65%)</h2>
+        <label for="file-upload">Uploading project.zip:</label>
+        <progress id="file-upload" value="65" max="100">65%</progress>
+        <span>65%</span>
+    </section>
+
+    <section>
+        <h2>2. Battery Meter (Low / High / Optimum Ranges)</h2>
+        <div>
+            <label for="battery-low">Battery Critical (15% - low range):</label>
+            <meter id="battery-low" min="0" max="100" low="20" high="80" optimum="90" value="15">15%</meter>
+        </div>
+        <div>
+            <label for="battery-mid">Battery Normal (55% - medium range):</label>
+            <meter id="battery-mid" min="0" max="100" low="20" high="80" optimum="90" value="55">55%</meter>
+        </div>
+        <div>
+            <label for="battery-opt">Battery Charged (92% - optimum range):</label>
+            <meter id="battery-opt" min="0" max="100" low="20" high="80" optimum="90" value="92">92%</meter>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Live Addition with &lt;output&gt;</h2>
+        <form oninput="sumResult.value = Number(firstNum.value) + Number(secondNum.value)" onsubmit="return false;">
+            <label for="firstNum">First Number:</label>
+            <input type="number" id="firstNum" name="firstNum" value="10">
+
+            <span>+</span>
+
+            <label for="secondNum">Second Number:</label>
+            <input type="number" id="secondNum" name="secondNum" value="25">
+
+            <span>=</span>
+
+            <output id="sumResult" name="sumResult" for="firstNum secondNum">35</output>
+
+            <button type="submit">Add</button>
+        </form>
+    </section>
+
+</body>
+
+</html>

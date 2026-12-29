@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iframes and Embedding</title>
+</head>
+
+<body>
+
+    <h1>Iframes and Embedding</h1>
+
+    <p>An iframe displays another webpage inside the current webpage.</p>
+
+    <h2>1. YouTube Video</h2>
+
+    <iframe
+        src="https://www.youtube.com/embed/qPu6g6-poJU"
+        width="560"
+        height="315"
+        title="YouTube Course Video"
+        allow="accelerometer; encrypted-media; picture-in-picture"
+        allowfullscreen
+        loading="lazy">
+    </iframe>
+
+    <h2>2. Google Maps</h2>
+
+    <iframe
+        src="https://www.google.com/maps?q=Hyderabad&output=embed"
+        width="560"
+        height="315"
+        title="Hyderabad Location"
+        loading="lazy">
+    </iframe>
+
+    <h2>3. Sandboxed Iframe</h2>
+
+    <iframe
+        srcdoc="<h2>Welcome!</h2><p>This is sandboxed iframe content.</p>"
+        width="560"
+        height="315"
+        title="Sandboxed Example"
+        sandbox>
+    </iframe>
+
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBlog</title>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <a href="index.html" class="logo">TechBlog</a>
+
+        <!-- Navigation -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#what-is-html">Articles</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <article>
+
+            <header>
+                <h1>Learning the HTML in 2026</h1>
+
+                <p>
+                    By Abdul ·
+                    <time datetime="2026-12-22">
+                        22 Dec 2026
+                    </time>
+                </p>
+            </header>
+
+            <section id="what-is-html">
+                <h2>What is HTML?</h2>
+
+                <p>
+                    Hypertext Markup Language is the standard markup
+                    language for documents designed to be displayed
+                    in a web browser.
+                </p>
+
+                <!-- Figure and Figcaption -->
+                <figure>
+                    <img src="hero-800.jpg" alt="HTML code displayed on a computer screen" width="276" height="152">
+
+                    <figcaption>
+                        HTML is used to structure web pages.
+                    </figcaption>
+                </figure>
+
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq">
+                <h2>Frequently Asked Questions</h2>
+
+                <details>
+                    <summary>What is HTML?</summary>
+                    <p>
+                        HTML stands for HyperText Markup Language.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Is HTML a programming language?</summary>
+                    <p>
+                        No. HTML is a markup language.
+                    </p>
+                </details>
+            </section>
+
+            <!-- Article Footer -->
+            <footer>
+                Tags: HTML, Web Development
+            </footer>
+
+        </article>
+
+    </main>
+
+    <!-- Sidebar -->
+    <aside>
+        <h2>Popular posts</h2>
+
+        <ul>
+            <li><a href="#what-is-html">Learning HTML in 2026</a></li>
+            <li><a href="h17.html">Semantic HTML Conversion</a></li>
+            <li><a href="h22.html">JavaScript defer vs async</a></li>
+        </ul>
+    </aside>
+
+    <!-- Contact Information -->
+    <address>
+        Contact Abdul:
+        <a href="mailto:abdul@example.com">abdul@example.com</a>
+    </address>
+
+    <!-- Dialog -->
+    <dialog id="confirmBox" aria-labelledby="dialog-question">
+        <p id="dialog-question">Do you want to visit the contact page?</p>
+
+        <form method="dialog">
+            <button type="submit" value="no">Cancel</button>
+            <button type="submit" value="yes">Yes</button>
+        </form>
+    </dialog>
+
+    <button type="button" onclick="confirmBox.showModal()">
+        Open Dialog
+    </button>
+
+    <!-- Website Footer -->
+    <footer>
+        <p>&copy; 2026 TechBlog</p>
+    </footer>
+
+</body>
+
+</html>

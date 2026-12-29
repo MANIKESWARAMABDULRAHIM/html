@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task H27 - HTML Best Practices &amp; Interview Review</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>HTML Best Practices Checklist &amp; Interview Review (Task H27)</h1>
+        <p>A practical review of Part 1 HTML concepts, checklist items, and 10 core interview questions.</p>
+    </header>
+
+    <main>
+
+        <section aria-labelledby="checklist-heading">
+            <h2 id="checklist-heading">1. Practical HTML Best-Practices Checklist</h2>
+            <ul>
+                <li><strong>Document Skeleton:</strong> Always start with <code>&lt;!DOCTYPE html&gt;</code>, set <code>lang="en"</code> on <code>&lt;html&gt;</code>, and include <code>&lt;meta charset="UTF-8"&gt;</code>, <code>&lt;meta name="viewport"&gt;</code>, and a descriptive <code>&lt;title&gt;</code> inside <code>&lt;head&gt;</code>.</li>
+                <li><strong>Semantic Structure:</strong> Use landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>) instead of div soup.</li>
+                <li><strong>Heading Hierarchy:</strong> Use one main <code>&lt;h1&gt;</code> per page and never skip heading levels (<code>h1</code> &rarr; <code>h2</code> &rarr; <code>h3</code>).</li>
+                <li><strong>Clean Nesting &amp; Void Elements:</strong> Write lowercase tags, quote all attribute values, keep every <code>id</code> unique, and never add closing tags to void elements (<code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;hr&gt;</code>).</li>
+                <li><strong>Images &amp; Media:</strong> Provide meaningful <code>alt</code> text (or <code>alt=""</code> for decorative images), explicit <code>width</code> and <code>height</code> to prevent layout shift, <code>loading="lazy"</code> below the fold, and modern formats via <code>&lt;picture&gt;</code>/<code>srcset</code>.</li>
+                <li><strong>Safe Links:</strong> Add <code>rel="noopener noreferrer"</code> whenever using <code>target="_blank"</code>, and use relative paths cleanly across subfolders.</li>
+                <li><strong>Accessible Forms:</strong> Pair every input with <code>&lt;label for="..."&gt;</code>, include <code>name</code> attributes for submission, group related controls with <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code>, and use native validation (<code>required</code>, <code>minlength</code>, <code>pattern</code>, <code>title</code>).</li>
+                <li><strong>Tables for Data Only:</strong> Use <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, and <code>scope="col"</code>/<code>scope="row"</code>; never use tables for page layout.</li>
+                <li><strong>Accessibility &amp; Keyboard Support:</strong> Include a skip-to-content link, ensure full Tab/Enter/Space keyboard navigation, add <code>aria-label</code> to icon-only buttons, and use <code>aria-live="polite"</code> for dynamic status updates.</li>
+                <li><strong>SEO &amp; Script Loading:</strong> Keep <code>&lt;title&gt;</code> under 60 chars and meta description under 160 chars, include canonical + favicon + Open Graph tags, and load scripts with <code>defer</code> or <code>async</code> appropriately.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="interview-heading">
+            <h2 id="interview-heading">2. Top 10 HTML Interview Questions &amp; Simple Answers</h2>
+
+            <article>
+                <h3>Q1. What is <code>&lt;!DOCTYPE html&gt;</code> and why do we write it at the top?</h3>
+                <p>It tells the browser that the document uses modern HTML5 standards so the browser renders it in <strong>standards mode</strong> instead of legacy quirks mode.</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;...&lt;/html&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Q2. What is the difference between semantic HTML elements and <code>&lt;div&gt;</code> / <code>&lt;span&gt;</code>?</h3>
+                <p>Semantic tags like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> describe the <em>meaning</em> and role of the content to browsers, search engines, and screen readers. <code>&lt;div&gt;</code> (block) and <code>&lt;span&gt;</code> (inline) are generic containers with no built-in meaning.</p>
+            </article>
+
+            <article>
+                <h3>Q3. What is the difference between <code>&lt;strong&gt;</code> vs <code>&lt;b&gt;</code> and <code>&lt;em&gt;</code> vs <code>&lt;i&gt;</code>?</h3>
+                <p><code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> convey semantic importance or stress emphasis (meaning), while <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> only style text visually as bold or italic without adding semantic urgency.</p>
+                <pre><code>&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; Do not unplug during updates.&lt;/p&gt;
+&lt;p&gt;Product name: &lt;b&gt;PixelBook&lt;/b&gt;&lt;/p&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Q4. What are void (empty) elements in HTML? Give examples.</h3>
+                <p>Void elements cannot have child content or closing tags in HTML5. Common examples are <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, and <code>&lt;link&gt;</code>.</p>
+            </article>
+
+            <article>
+                <h3>Q5. What is the difference between absolute and relative links, and why use <code>rel="noopener noreferrer"</code>?</h3>
+                <p>An absolute link includes the full domain (<code>https://example.com/page.html</code>), while a relative link points from the current file's folder (<code>about.html</code> or <code>../links.html</code>). Adding <code>rel="noopener noreferrer"</code> on <code>target="_blank"</code> prevents the opened tab from accessing <code>window.opener</code> (preventing tabnabbing) and hides referrer info.</p>
+                <pre><code>&lt;a href="https://google.com" target="_blank" rel="noopener noreferrer"&gt;Google&lt;/a&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Q6. Why are <code>alt</code>, <code>width</code>, and <code>height</code> important on <code>&lt;img&gt;</code> tags?</h3>
+                <p><code>alt</code> describes the image for screen readers and displays if the image fails to load (use <code>alt=""</code> for purely decorative images). <code>width</code> and <code>height</code> let the browser reserve space before loading, preventing Cumulative Layout Shift (CLS).</p>
+                <pre><code>&lt;img src="photo.jpg" alt="Mountain sunrise" width="600" height="400" loading="lazy"&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Q7. How do <code>&lt;label for&gt;</code>, <code>id</code>, and <code>name</code> work in HTML forms?</h3>
+                <p><code>&lt;label for="email"&gt;</code> connects to the input with <code>id="email"</code> so clicking the label focuses the field and screen readers announce it. The <code>name</code> attribute is the key sent to the server when submitting the form—inputs without <code>name</code> are omitted from form data.</p>
+                <pre><code>&lt;label for="user-email"&gt;Email:&lt;/label&gt;
+&lt;input type="email" id="user-email" name="email" required&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Q8. What is the difference between <code>method="GET"</code> and <code>method="POST"</code>?</h3>
+                <p><code>GET</code> appends form <code>name=value</code> pairs to the URL query string (good for searches and bookmarkable filters, never for passwords). <code>POST</code> sends form data inside the HTTP request body (used for login, registration, and file uploads).</p>
+            </article>
+
+            <article>
+                <h3>Q9. What is the difference between normal <code>&lt;script&gt;</code>, <code>&lt;script defer&gt;</code>, and <code>&lt;script async&gt;</code>?</h3>
+                <p>A normal <code>&lt;script&gt;</code> in <code>&lt;head&gt;</code> pauses HTML parsing while downloading and running. <code>defer</code> downloads in parallel and executes in document order after the HTML is parsed (best for DOM scripts). <code>async</code> downloads in parallel and runs immediately when ready, so execution order is not guaranteed.</p>
+                <pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Q10. How do <code>colspan</code> and <code>rowspan</code> work, and why should tables never be used for page layout?</h3>
+                <p><code>colspan="5"</code> merges 5 columns horizontally (like a lunch break across 5 days), and <code>rowspan="2"</code> merges 2 rows vertically (like a 2-hour lab). Tables are only for tabular data because layout tables confuse screen readers, break mobile responsiveness, and mix content with presentation.</p>
+            </article>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><a href="index.html">Back to Task Index</a> | <a href="portfolio.html">View Portfolio</a></p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ and Modal Without JavaScript</title>
+</head>
+
+<body>
+
+    <main>
+        <h1>Frequently Asked Questions</h1>
+
+        <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">HTML5 Native Interactive Elements</h2>
+
+            <details open>
+                <summary>1. What does the &lt;details&gt; element do?</summary>
+                <p>It creates a disclosure widget that users can toggle open or closed natively without any JavaScript.</p>
+            </details>
+
+            <details>
+                <summary>2. How do you make the first FAQ item open by default?</summary>
+                <p>Add the boolean <code>open</code> attribute to the first <code>&lt;details&gt;</code> tag.</p>
+            </details>
+
+            <details>
+                <summary>3. What is the purpose of &lt;summary&gt;?</summary>
+                <p>It provides the visible clickable heading or label for the <code>&lt;details&gt;</code> widget.</p>
+            </details>
+
+            <details>
+                <summary>4. How can a &lt;dialog&gt; close without JavaScript?</summary>
+                <p>Place a <code>&lt;form method="dialog"&gt;</code> inside the dialog; submitting any button inside that form automatically closes the dialog.</p>
+            </details>
+
+            <details>
+                <summary>5. Are &lt;details&gt; and &lt;dialog&gt; accessible to keyboard users?</summary>
+                <p>Yes. Both natively support keyboard navigation with Tab, Enter, and Space in modern browsers.</p>
+            </details>
+        </section>
+
+        <section aria-labelledby="newsletter-heading">
+            <h2 id="newsletter-heading">Newsletter Modal</h2>
+            <p>The subscribe dialog below starts open and closes cleanly using <code>method="dialog"</code> with zero JavaScript.</p>
+
+            <dialog id="subscribe-dialog" open aria-labelledby="dialog-title">
+                <h3 id="dialog-title">Subscribe to Our Newsletter</h3>
+                <p>Get weekly HTML, CSS, and JavaScript tips delivered to your inbox.</p>
+
+                <form method="dialog">
+                    <div>
+                        <label for="sub-email">Email Address:</label>
+                        <input type="email" id="sub-email" name="email" placeholder="you@example.com">
+                    </div>
+
+                    <div>
+                        <button type="submit" value="subscribe">Subscribe</button>
+                        <button type="submit" value="cancel" formnovalidate>Close</button>
+                    </div>
+                </form>
+            </dialog>
+        </section>
+    </main>
+
+</body>
+
+</html>

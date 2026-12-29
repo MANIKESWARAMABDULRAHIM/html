@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Template Cloning</title>
+</head>
+
+<body>
+
+    <h1>Product Catalog (Cloned from &lt;template&gt;)</h1>
+
+    <section id="product-list" aria-label="Product cards"></section>
+
+    <template id="product-card-template">
+        <article class="product-card">
+            <h2 class="product-name">Product Name</h2>
+            <p>Price: <span class="product-price"></span></p>
+        </article>
+    </template>
+
+    <script>
+        const products = [
+            { name: "Noise-Canceling Headphones", price: "₹3,499" },
+            { name: "4K Webcam", price: "₹4,299" },
+            { name: "Ergonomic Chair", price: "₹12,999" },
+            { name: "NVMe SSD 1TB", price: "₹5,799" },
+            { name: "Desk Lamp", price: "₹1,199" }
+        ];
+
+        const container = document.getElementById("product-list");
+        const template = document.getElementById("product-card-template");
+
+        products.forEach((product) => {
+            const clone = template.content.cloneNode(true);
+            clone.querySelector(".product-name").textContent = product.name;
+            clone.querySelector(".product-price").textContent = product.price;
+            container.appendChild(clone);
+        });
+    </script>
+
+</body>
+
+</html>

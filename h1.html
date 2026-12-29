@@ -1,0 +1,39 @@
+<!--Covers: 1.1, 1.2 · Goal: create and open a valid HTML page.
+Create index.html with the full skeleton: doctype, html lang , head with charset ,
+viewport and title , and body .
+Add an <h1> with your name and a <p> saying what you want to become.
+Open it with Live Server. Then open DevTools → Elements and find your <h1> in the DOM
+tree.
+Remove the <meta name="viewport"> line and view the page in DevTools mobile mode
+(Ctrl+Shift+M). Write in a comment what changed. Put the line back.
+Done when: the page title shows in the browser tab, and the page passes validator.w3.org
+with zero errors.-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First HTML Page</title>
+</head>
+
+<body>
+
+    <h1>Manikeswaram Abdul Rahim</h1>
+
+    <p>I want to become a Full Stack Developer.</p>
+
+    <!--
+        Viewport Removal Observation (DevTools Mobile Mode - Ctrl+Shift+M):
+        When <meta name="viewport"> was removed, the browser rendered the page using a default ~980px
+        layout viewport on mobile, causing the h1 and paragraph text to zoom out and look very small.
+        Restoring <meta name="viewport" content="width=device-width, initial-scale=1.0"> matches the
+        layout width to the mobile screen width and restores normal readable font sizing.
+    -->
+
+</body>
+
+</html>
+

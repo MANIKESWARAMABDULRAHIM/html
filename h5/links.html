@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Link Playground</title>
+    <style>
+        .scroll-spacer {
+            margin-top: 60vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="top">HTML Link Playground</h1>
+
+    <h2>1. Absolute Link</h2>
+    <p>
+        <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+            Visit Google (opens safely in a new tab)
+        </a>
+    </p>
+
+    <h2>2. Relative Links</h2>
+    <ul>
+        <li><a href="about.html">About Page (same folder)</a></li>
+        <li><a href="pages/contact.html">Contact Page (pages/contact.html subfolder)</a></li>
+    </ul>
+
+    <h2>3. Email Links</h2>
+    <p>
+        <a href="mailto:22jr1a05b7@gmail.com?subject=HTML%20Practice">
+            Send Email (pre-filled subject)
+        </a>
+    </p>
+
+    <h2>4. Telephone Link</h2>
+    <p>
+        <a href="tel:+911234567890">Call&nbsp;Us&nbsp;(+91&nbsp;1234567890)</a>
+    </p>
+
+    <h2>5. Download Resume PDF</h2>
+    <p>
+        <a href="resume.pdf" download="Abdul-Rahim-Resume.pdf">
+            Download Resume (PDF)
+        </a>
+    </p>
+
+    <h2>6. More Content for Scrolling</h2>
+    <p>HTML links connect documents across the web using the anchor element and its <code>href</code> attribute.</p>
+    <p>Absolute URLs include the full protocol and domain name, such as <code>https://www.google.com</code>.</p>
+    <p>Relative URLs resolve from the current file directory, such as <code>about.html</code> or <code>pages/contact.html</code>.</p>
+    <p>From a nested folder like <code>pages/contact.html</code>, using <code>../links.html</code> moves up one directory level.</p>
+    <p>When opening external links with <code>target="_blank"</code>, adding <code>rel="noopener noreferrer"</code> protects against tabnabbing.</p>
+    <p>The <code>mailto:</code> scheme opens the default email client and can pre-fill fields like <code>?subject=...</code>.</p>
+    <p>The <code>tel:</code> scheme lets mobile devices initiate a call directly from a clickable link.</p>
+    <p>The <code>download</code> attribute prompts the browser to save the linked PDF file instead of just navigating to it.</p>
+    <p class="scroll-spacer">You have reached the bottom of the page.</p>
+
+    <h2>7. Back to Top</h2>
+    <p><a href="#top">Back to Top &uarr;</a></p>
+
+</body>
+
+</html>
